@@ -8,7 +8,19 @@ Review a campaign before it goes out, keep follow-ups in the same thread, and st
 
 [Website](https://freesender.site) · [19-second walkthrough](https://github.com/rhfardin/freesender/releases/download/v1.0.0/FreeSender-first-run.mp4) · [Release notes](https://github.com/rhfardin/freesender/releases/latest) · [Contribute](https://github.com/rhfardin/freesender/blob/main/CONTRIBUTING.md)
 
-### Choose a tool
+### Python tools for email and infrastructure
+
+These MIT-licensed developer previews run locally with Python 3.11+. Clone a repository and run the command from its root. The migration and header examples deliberately exit 1 to demonstrate what needs review.
+
+| Task | Project | First local check |
+| --- | --- | --- |
+| Find child rows lost during a SQLite table rebuild | [Cascade Rehearsal](https://github.com/rhfardin/cascade-rehearsal) | `python3 cascade_rehearsal.py examples/seed.sql examples/rebuild.sql` |
+| Keep a Worker on local time across clock changes | [Worker Clockplan](https://github.com/rhfardin/worker-clockplan) | `python3 worker_clockplan.py America/New_York 09:00 --start 2026-03-07 --days 3 --out output` |
+| Create a synthetic bounce and expected parser results | [DSN Fixtures](https://github.com/rhfardin/dsn-fixtures) | `python3 dsn_fixtures.py examples/mixed.eml --out output` |
+| Find opt-outs lost when mailing lists split or merge | [Optout Diff](https://github.com/rhfardin/optout-diff) | `python3 optout_diff.py examples/before.csv examples/after.csv --map examples/lists.json` |
+| See which parts of an unsubscribe link changed in transit | [Oneclick Drift](https://github.com/rhfardin/oneclick-drift) | `python3 oneclick_drift.py examples/draft.eml examples/received.eml` |
+
+### Node.js tools for development and testing
 
 These five MIT-licensed developer previews include a local example or test suite. Install Node.js 24.11 or later, clone the project and run `npm ci` in its directory before trying the command.
 
@@ -22,7 +34,7 @@ These five MIT-licensed developer previews include a local example or test suite
 
 ### Try an integration
 
-Use MailSandbox to generate a bounce fixture for a reply parser. Send a synthetic message to the local SMTP listener on port 1025, download **Bounce** in the inbox, and open the file as text. Look for `Final-Recipient`, `Action: failed` and `Status: 5.1.1`. Compare those fields with the [FreeSender parser tests](https://github.com/rhfardin/freesender/blob/main/test/replies.test.ts). Keep real email addresses out of shared fixtures.
+Use MailSandbox to generate a bounce fixture for a reply parser. Send a synthetic message to the local SMTP listener on port 1025, download **Bounce** in the inbox, and open the file as text. Look for `Final-Recipient`, `Action: failed` and `Status: 5.1.1`. Compare those fields with the [FreeSender parser tests](https://github.com/rhfardin/freesender/blob/main/test/replies.test.ts). From the DSN Fixtures directory, run `python3 dsn_fixtures.py path/to/bounce.eml --out output`. Check that `output/expected.json` has one failed recipient with status `5.1.1`. Keep real email addresses out of shared fixtures.
 
 ### Other public work
 
@@ -32,4 +44,4 @@ Use MailSandbox to generate a bounce fixture for a reply parser. Send a syntheti
 
 Start with a failing example, the exact command you ran, the result you expected and the result you saw. Share only synthetic data. For FreeSender, use the [first-run feedback form](https://github.com/rhfardin/freesender/issues/new?template=installation.yml) or the [contributor guide](https://github.com/rhfardin/freesender/blob/main/CONTRIBUTING.md).
 
-Run `node check-links.mjs` in this directory to check the public repository list and local image references. The check uses GitHub’s public API without credentials.
+Run `node check-links.mjs` in this directory to check the public repository list and local image references. The default check uses GitHub’s public API without credentials. If the anonymous rate limit is exhausted, use `node check-links.mjs --gh` with a signed-in GitHub CLI.

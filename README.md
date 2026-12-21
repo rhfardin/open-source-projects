@@ -8,18 +8,28 @@ Review a campaign before it goes out, keep follow-ups in the same thread, and st
 
 [Website](https://freesender.site) · [19-second walkthrough](https://github.com/rhfardin/freesender/releases/download/v1.0.0/FreeSender-first-run.mp4) · [Release notes](https://github.com/rhfardin/freesender/releases/latest) · [Contribute](https://github.com/rhfardin/freesender/blob/main/CONTRIBUTING.md)
 
-### Tools I'm building
+### Choose a tool
 
-These projects are available as developer previews.
+These five MIT-licensed developer previews include a local example or test suite. Install Node.js 24.11 or later, clone the project and run `npm ci` in its directory before trying the command.
 
-| Project | What you can try |
-| --- | --- |
-| [**MailSandbox**](https://github.com/rhfardin/mailsandbox) | Capture a local SMTP message and download a simulated bounce to test your parser. |
-| [**DeployCheck**](https://github.com/rhfardin/deploycheck) | Find a missing staging binding or an empty D1 migration before deploying a Worker. |
-| [**AgentAudit**](https://github.com/rhfardin/agentaudit) | Check whether the commands in an agent guide exist in the nearest package. |
-| [**EnvGuard**](https://github.com/rhfardin/envguard) | Compare environment variables in your code with a schema and generate a blank `.env.example`. |
-| [**OpenFeedback**](https://github.com/rhfardin/openfeedback) | Collect bug reports privately and publish a separate summary on a public roadmap. |
+| Task | Project | First local check |
+| --- | --- | --- |
+| Inspect an email without sending it to a real inbox | [MailSandbox](https://github.com/rhfardin/mailsandbox) | `npm run demo` serves a sample inbox at [localhost](http://127.0.0.1:8025). |
+| Check a Worker before staging | [DeployCheck](https://github.com/rhfardin/deploycheck) | `node cli.js example --env staging` reports the missing MEDIA binding. |
+| Check setup instructions for coding agents | [AgentAudit](https://github.com/rhfardin/agentaudit) | `node cli.js . --guide` prints a map of the repository. |
+| Compare settings with a typed schema | [EnvGuard](https://github.com/rhfardin/envguard) | `node cli.js check example/sample.env --schema example/envguard.json` checks the sample values. |
+| Moderate private feedback before publishing | [OpenFeedback](https://github.com/rhfardin/openfeedback) | `npm test` exercises the private inbox and the public voting board using in-memory SQLite. |
 
-### Help improve the first run
+### Try an integration
 
-If you try FreeSender, I'd like to know where you got stuck. [Share installation feedback](https://github.com/rhfardin/freesender/issues/new?template=installation.yml) with the step you reached and what you expected to happen. Please leave out credentials and real email addresses.
+Use MailSandbox to generate a bounce fixture for a reply parser. Send a synthetic message to the local SMTP listener on port 1025, download **Bounce** in the inbox, and open the file as text. Look for `Final-Recipient`, `Action: failed` and `Status: 5.1.1`. Compare those fields with the [FreeSender parser tests](https://github.com/rhfardin/freesender/blob/main/test/replies.test.ts). Keep real email addresses out of shared fixtures.
+
+### Other public work
+
+[AI Caller (TT)](https://github.com/rhfardin/TT) includes simulated call flows and spreadsheet import checks. Run `node --test test/leads.test.js` after installation to inspect phone formatting without making a call.
+
+### Contribute
+
+Start with a failing example, the exact command you ran, the result you expected and the result you saw. Share only synthetic data. For FreeSender, use the [first-run feedback form](https://github.com/rhfardin/freesender/issues/new?template=installation.yml) or the [contributor guide](https://github.com/rhfardin/freesender/blob/main/CONTRIBUTING.md).
+
+Run `node check-links.mjs` in this directory to check the public repository list and local image references. The check uses GitHub’s public API without credentials.

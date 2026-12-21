@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="200" viewBox="0 0 960 200" role="img" aria-labelledby="title">
+  <title id="title">RH Fardin — Open-source email and developer tools</title>
+  <defs>
+    <linearGradient id="surface" x2="1" y2=".25">
+      <stop stop-color="#0c192c"/><stop offset="1" stop-color="#103944"/>
+    </linearGradient>
+    <pattern id="dots" width="19" height="19" patternUnits="userSpaceOnUse">
+      <circle r="1.2" cx="9" cy="9" fill="#96e4d0" opacity=".22"/>
+    </pattern>
+    <clipPath id="edge"><rect width="960" height="200" rx="18"/></clipPath>
+    <path id="star" d="M0 -9 Q1 -1 9 0 Q1 1 0 9 Q-1 1 -9 0 Q-1 -1 0 -9" fill="#ffdc8c"/>
+  </defs>
+  <g clip-path="url(#edge)">
+    <rect width="960" height="200" fill="url(#surface)"/>
+    <rect x="538" width="422" height="200" fill="url(#dots)"/>
+    <g fill="none" stroke="#70e6c2" opacity=".15">
+      <circle cx="823" cy="93" r="153"/><circle cx="823" cy="93" r="121"/><circle cx="823" cy="93" r="90"/>
+    </g>
+    <path d="M523 207 C610 125 718 208 709 110 C702 42 632 80 667 116 Q702 152 773 100" fill="none" stroke="#69e4c5" stroke-width="2.5" stroke-dasharray="5 8" stroke-linecap="round"/>
+    <g stroke-linejoin="round">
+      <path d="M744 77 895 34 797 102Z" fill="#edfff6"/>
+      <path d="M797 102 895 34 807 147Z" fill="#45baa9"/>
+      <path d="M807 147 819 108 848 115Z" fill="#278384"/>
+      <path d="M809 100 895 34 862 151Z" fill="#84efd7"/>
+    </g>
+    <use href="#star" x="728" y="41"/><use href="#star" x="915" y="114"/><use href="#star" transform="translate(748 160) scale(.7)"/>
+    <g font-family="Inter, -apple-system, BlinkMacSystemFont, Arial, sans-serif">
+      <text x="44" y="100" fill="#f6fcff" font-size="69" font-weight="700" letter-spacing="-3">RH Fardin<tspan fill="#7de9cc">.</tspan></text>
+      <text x="47" y="150" fill="#bcecdf" font-size="26" font-weight="500">Open-source email and developer tools</text>
+    </g>
+  </g>
+</svg>
